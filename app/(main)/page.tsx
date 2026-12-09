@@ -37,5 +37,20 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LandingV3 />;
+  return (
+    <>
+      <LandingV3 />
+      {/* Server-rendered authority links (2026-12-09): the homepage is the
+          strongest page (GSC pos 10.2); pass equity to the two money hubs. */}
+      <section aria-label="Popular resume resources" className="mx-auto max-w-5xl px-6 py-10">
+        <h2 className="text-xl font-semibold">Popular resume resources</h2>
+        <p className="mt-3">
+          Start with our <a href="/templates" className="underline">free resume templates</a> — 180
+          ATS-friendly designs with no watermark — then sharpen your wording with worked examples
+          like these <a href="/blog/tutoring-resume-example" className="underline">tutoring resume examples</a>,
+          or read our guide to the <a href="/blog/best-free-resume-templates" className="underline">best free resume templates</a> before you pick a design.
+        </p>
+      </section>
+    </>
+  );
 }
