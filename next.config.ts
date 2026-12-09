@@ -92,11 +92,26 @@ const nextConfig: NextConfig = {
       ['executive-split', 'executivesplit'],
       ['minimalist-split', 'minimalistsplit'],
     ];
-    return legacy.map(([from, to]) => ({
-      source: `/templates/${from}`,
-      destination: `/templates/${to}`,
-      permanent: true,
-    }));
+    // Legacy GSC-indexed URLs (2026-12-09 authority-flow fix): Google holds
+    // these pre-restructure paths with real impressions, but they 404 live.
+    // 301 each to its live canonical equivalent so ranking signals consolidate.
+    const legacyGsc = [
+      { source: '/free-resume-templates', destination: '/templates', permanent: true },
+      { source: '/free-resume-templates/ats', destination: '/ats-grader', permanent: true },
+      { source: '/free-resume-templates/:category', destination: '/templates', permanent: true },
+      { source: '/resume-templates', destination: '/templates', permanent: true },
+      { source: '/resume-examples/tutoring-resume', destination: '/blog/tutoring-resume-example', permanent: true },
+      { source: '/resume-examples/personal-trainer-resume', destination: '/templates', permanent: true },
+      { source: '/resume-examples/:slug', destination: '/blog/:slug', permanent: true },
+    ];
+    return [
+      ...legacy.map(([from, to]) => ({
+        source: `/templates/${from}`,
+        destination: `/templates/${to}`,
+        permanent: true,
+      })),
+      ...legacyGsc,
+    ];
   },
 };
 
