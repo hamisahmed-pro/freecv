@@ -35,6 +35,16 @@ export default function TemplatesIndexPage() {
         ]}
       />
       <TemplateGallery />
+      {/* Authority links (2026-12-09): templates hub -> top guides. */}
+      <section aria-label="Resume writing guides" className="mx-auto max-w-5xl px-6 py-10">
+        <h2 className="text-xl font-semibold">Pair your template with a worked example</h2>
+        <p className="mt-3">
+          A design only carries you so far — the wording wins the interview. See how a strong
+          application reads in our <a href="/blog/tutoring-resume-example" className="underline">tutoring resume examples</a>,
+          compare the <a href="/blog/best-free-resume-templates" className="underline">best free resume templates</a> side
+          by side, and check your finished file with the <a href="/ats-grader" className="underline">free ATS resume checker</a> before you apply.
+        </p>
+      </section>
     </>
   );
 }
