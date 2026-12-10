@@ -101,7 +101,7 @@ const nextConfig: NextConfig = {
       { source: '/free-resume-templates/:category', destination: '/templates', permanent: true },
       { source: '/resume-templates', destination: '/templates', permanent: true },
       { source: '/resume-examples/tutoring-resume', destination: '/blog/tutoring-resume-example', permanent: true },
-      { source: '/resume-examples/personal-trainer-resume', destination: '/templates', permanent: true },
+      { source: '/resume-examples/personal-trainer-resume', destination: '/blog/personal-trainer-resume-example', permanent: true },
       { source: '/resume-examples/:slug', destination: '/blog/:slug', permanent: true },
     ];
     return [
