@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   // pdfjs-dist must run from node_modules (not bundled) so its worker file
   // resolves correctly at runtime for server-side PDF text extraction.
   serverExternalPackages: ['pdfjs-dist','puppeteer-core','@react-pdf/renderer','jspdf'],
-  outputFileTracingExcludes: {'*': ['./node_modules/@swc/**','./node_modules/typescript/**','./node_modules/@next/swc-*/**','./node_modules/chromium-bidi/**','./node_modules/playwright*/**','./chrome-extension/**','./e2e/**','./__tests__/**','./scratch/**']},
+  outputFileTracingExcludes: {'*': ['./node_modules/@swc/**','./node_modules/typescript/**','./node_modules/@next/swc-*/**','./node_modules/chromium-bidi/**','./node_modules/playwright*/**','./chrome-extension/**','./e2e/**','./__tests__/**','./scratch/**','./node_modules/react-pdf/**','./node_modules/jspdf/**','./node_modules/@tiptap/**','./node_modules/html2canvas/**','./node_modules/lucide-react/**','./node_modules/@sentry/**','./node_modules/@opentelemetry/**','./node_modules/webpack/**','./node_modules/lightningcss*/**','./node_modules/@napi-rs/**','./node_modules/jsdom/**','./node_modules/@babel/**','./node_modules/core-js/**','./node_modules/@img/**']},
   async headers() {
     return [
       {
@@ -94,9 +94,9 @@ export default withSentryConfig(
     silent: true,
     org: "cvyon",
     project: "javascript-nextjs",
-    widenClientFileUpload: true,
+    widenClientFileUpload: false,
     tunnelRoute: "/monitoring",
     disableLogger: true,
-    automaticVercelMonitors: true,
+    automaticVercelMonitors: false,
   }
 );
