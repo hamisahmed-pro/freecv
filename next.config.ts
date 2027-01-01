@@ -20,22 +20,10 @@ for (const envVar of requiredEnvVars) {
 }
 
 const nextConfig: NextConfig = {
-  // Serve modern image formats (AVIF first, WebP fallback) via next/image.
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    // Blog covers are absolute remote URLs (cvyon.com itself, Unsplash
-    // fallbacks, Supabase storage). Without remotePatterns, next/image
-    // refuses every one of them, which broke all blog images.
-    remotePatterns: [
-      { protocol: 'https', hostname: 'cvyon.com' },
-      { protocol: 'https', hostname: 'www.cvyon.com' },
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: '*.supabase.co' },
-    ],
-  },
   // pdfjs-dist must run from node_modules (not bundled) so its worker file
   // resolves correctly at runtime for server-side PDF text extraction.
-  serverExternalPackages: ['pdfjs-dist'],
+  serverExternalPackages: ['pdfjs-dist','puppeteer-core','@react-pdf/renderer','jspdf'],
+  outputFileTracingExcludes: {'*': ['./node_modules/@swc/**','./node_modules/typescript/**','./node_modules/@next/swc-*/**','./node_modules/chromium-bidi/**','./node_modules/playwright*/**','./chrome-extension/**','./e2e/**','./__tests__/**','./scratch/**']},
   async headers() {
     return [
       {
@@ -67,7 +55,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://js.stripe.com https://js.paystack.co https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'none';",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://js.stripe.com https://js.paystack.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'none';",
           },
         ],
       },
@@ -92,26 +80,11 @@ const nextConfig: NextConfig = {
       ['executive-split', 'executivesplit'],
       ['minimalist-split', 'minimalistsplit'],
     ];
-    // Legacy GSC-indexed URLs (2026-12-09 authority-flow fix): Google holds
-    // these pre-restructure paths with real impressions, but they 404 live.
-    // 301 each to its live canonical equivalent so ranking signals consolidate.
-    const legacyGsc = [
-      { source: '/free-resume-templates', destination: '/templates', permanent: true },
-      { source: '/free-resume-templates/ats', destination: '/ats-grader', permanent: true },
-      { source: '/free-resume-templates/:category', destination: '/templates', permanent: true },
-      { source: '/resume-templates', destination: '/templates', permanent: true },
-      { source: '/resume-examples/tutoring-resume', destination: '/blog/tutoring-resume-example', permanent: true },
-      { source: '/resume-examples/personal-trainer-resume', destination: '/blog/personal-trainer-resume-example', permanent: true },
-      { source: '/resume-examples/:slug', destination: '/blog/:slug', permanent: true },
-    ];
-    return [
-      ...legacy.map(([from, to]) => ({
-        source: `/templates/${from}`,
-        destination: `/templates/${to}`,
-        permanent: true,
-      })),
-      ...legacyGsc,
-    ];
+    return legacy.map(([from, to]) => ({
+      source: `/templates/${from}`,
+      destination: `/templates/${to}`,
+      permanent: true,
+    }));
   },
 };
 
