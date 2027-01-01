@@ -1,0 +1,17 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci --omit=dev=false
+    build:
+      commands:
+        - npm run build
+        - rm -rf .next/cache node_modules/@swc node_modules/typescript node_modules/chromium-bidi
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
