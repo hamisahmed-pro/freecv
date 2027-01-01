@@ -8,12 +8,11 @@ frontend:
     build:
       commands:
         - npm run build
-        - npm prune --omit=dev
-        - rm -rf .next/cache .next/dev node_modules/@swc node_modules/@next/swc-* node_modules/typescript node_modules/webpack node_modules/@img node_modules/sharp
+        - rm -rf .next/cache .next/dev .next/server
         - find .next -name '*.map' -delete
-        - du -sh .next node_modules
+        - du -sh .next
         - du -sh .next/* | sort -h | tail -20
-        - du -sh node_modules/* | sort -h | tail -20
+        - du -sh .next/standalone/* | sort -h | tail -20
   artifacts:
     baseDirectory: .next
     files:
