@@ -8,11 +8,11 @@ frontend:
     build:
       commands:
         - npm run build
-        - rm -rf .next/cache .next/dev .next/server
+        - rm -rf .next/cache .next/dev .next/standalone
         - find .next -name '*.map' -delete
         - du -sh .next
         - du -sh .next/* | sort -h | tail -20
-        - du -sh .next/standalone/* | sort -h | tail -20
+        - du -sh .next/server/* | sort -h | tail -30
   artifacts:
     baseDirectory: .next
     files:
