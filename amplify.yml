@@ -9,7 +9,11 @@ frontend:
       commands:
         - npm run build
         - npm prune --omit=dev
-        - rm -rf .next/cache .next/dev node_modules/@swc node_modules/@next/swc-* node_modules/typescript node_modules/webpack node_modules/lightningcss* node_modules/@napi-rs node_modules/playwright* node_modules/chromium-bidi node_modules/jsdom node_modules/@babel node_modules/react-pdf node_modules/jspdf node_modules/jspdf-autotable node_modules/html2canvas node_modules/@tiptap node_modules/lucide-react node_modules/core-js node_modules/es-abstract chrome-extension e2e __tests__ scratch
+        - rm -rf .next/cache .next/dev node_modules/@swc node_modules/@next/swc-* node_modules/typescript node_modules/webpack node_modules/@img node_modules/sharp
+        - find .next -name '*.map' -delete
+        - du -sh .next node_modules
+        - du -sh .next/* | sort -h | tail -20
+        - du -sh node_modules/* | sort -h | tail -20
   artifacts:
     baseDirectory: .next
     files:
